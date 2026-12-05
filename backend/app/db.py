@@ -1,5 +1,6 @@
 from pydantic_settings import BaseSettings
-from sqlmodel import create_engine, Session
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
 class Settings(BaseSettings):
     database_url: str
@@ -8,7 +9,8 @@ class Settings(BaseSettings):
 
 settings = Settings()
 engine = create_engine(settings.database_url)
+SessionLocal = sessionmaker(bind=engine)
 
 def get_session():
-    with Session(engine) as session:
+    with SessionLocal() as session:
         yield session
